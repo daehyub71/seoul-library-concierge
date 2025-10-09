@@ -12,13 +12,15 @@ from functools import lru_cache
 class Settings(BaseSettings):
     """애플리케이션 설정"""
 
-    # Azure OpenAI Configuration
-    AZURE_OPENAI_API_KEY: str
-    AZURE_OPENAI_ENDPOINT: str
-    AZURE_OPENAI_API_VERSION: str = "2024-02-15-preview"
-    AZURE_OPENAI_DEPLOYMENT_GPT4O: str = "gpt-4o"
-    AZURE_OPENAI_DEPLOYMENT_GPT4O_MINI: str = "gpt-4o-mini"
-    AZURE_OPENAI_DEPLOYMENT_EMBEDDING: str = "text-embedding-3-large"
+    # Azure OpenAI Configuration (회사 표준 네이밍)
+    AOAI_ENDPOINT: str
+    AOAI_API_KEY: str
+    AOAI_API_VERSION: str = "2024-02-15-preview"
+    AOAI_DEPLOY_GPT4O: str = "gpt-4o"
+    AOAI_DEPLOY_GPT4O_MINI: str = "gpt-4o-mini"
+    AOAI_DEPLOY_EMBED_3_LARGE: str = "text-embedding-3-large"
+    AOAI_DEPLOY_EMBED_3_SMALL: str = "text-embedding-3-small"
+    AOAI_DEPLOY_EMBED_ADA: str = "text-embedding-ada-002"
 
     # Seoul Open API
     SEOUL_API_KEY: str
@@ -75,6 +77,7 @@ class Settings(BaseSettings):
         env_file = ".env"
         env_file_encoding = "utf-8"
         case_sensitive = True
+        extra = "ignore"  # 추가 필드 무시 (이전 변수명 허용)
 
 
 @lru_cache()
