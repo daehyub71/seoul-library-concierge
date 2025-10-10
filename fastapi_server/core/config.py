@@ -72,6 +72,7 @@ class Settings(BaseSettings):
 
     # CORS
     CORS_ORIGINS: List[str] = ["http://localhost:8501", "http://localhost:3000"]
+    CLIENT_URL: str = "http://localhost:8501"
 
     class Config:
         env_file = ".env"
